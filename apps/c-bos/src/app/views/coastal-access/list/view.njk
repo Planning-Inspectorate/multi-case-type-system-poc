@@ -1,3 +1,29 @@
-{# Copy of items/list/view.njk for coastal-access #}
-{# ...existing code... #}
+{% extends "views/layouts/main.njk" %}
 
+{% from "govuk/components/table/macro.njk" import govukTable %}
+
+{% block pageTitle %}
+  {{ pageHeading }} - {{ config.headerTitle }}
+{% endblock %}
+
+{% block pageContent %}
+  {% set tableRows = [] %}
+  {% for case in cases %}
+    {% set tableRows = (tableRows.push([
+      { html: '<a href="/coastal-access/' ~ case.reference ~ '">' ~ case.reference ~ '</a>' },
+      { text: case.receivedOn },
+      { text: case.act },
+      { text: case.description }
+    ]), tableRows) %}
+  {% endfor %}
+
+  {{ govukTable({
+    head: [
+      { text: 'Reference' },
+      { text: 'Received On' },
+      { text: 'Act' },
+      { text: 'Description' }
+    ],
+    rows: tableRows
+  }) }}
+{% endblock %}

@@ -1,22 +1,24 @@
+import { caseToViewModel } from '#util/cases.js';
+
 /**
  * @param {import('#service').App2Service} service
  * @returns {import('express').Handler}
  */
-export function buildListItems(service) {
+export function buildRightsOfWayList(service) {
 	const { db, logger } = service;
 	return async (req, res) => {
 		logger.info('list items');
 
-		// check the DB connection is working
-		await db.$queryRaw`SELECT 1`;
+		// Fetch a few cases from the database
+		const cases = await db.case.findMany({
+			where: { RightsOfWay: { isNot: null } },
+			orderBy: { receivedOn: 'desc' },
+			take: 10
+		});
 
 		return res.render('views/rights-of-way/list/view.njk', {
 			pageHeading: 'Rights of Way Cases',
-			items: [
-				{ task: 'Create new service', done: true },
-				{ task: 'Implement a new feature', done: false },
-				{ task: 'Fix a bug', done: false }
-			]
+			cases: cases.map(caseToViewModel)
 		});
 	};
 }

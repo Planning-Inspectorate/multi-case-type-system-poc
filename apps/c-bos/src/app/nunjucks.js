@@ -13,12 +13,14 @@ export function configureNunjucks() {
 	const require = createRequire(import.meta.url);
 	// get the path to the govuk-frontend folder, in node_modules, using the node require resolution
 	const govukFrontendRoot = path.resolve(require.resolve('govuk-frontend'), '../..');
+	// path to dynamic forms folder
+	const dynamicFormsRoot = path.resolve(require.resolve('@planning-inspectorate/dynamic-forms'), '..');
 	const appDir = path.join(config.srcDir, 'app');
 
 	// configure nunjucks
 	return nunjucks.configure(
 		// ensure nunjucks templates can use govuk-frontend components, and templates we've defined in `web/src/app`
-		[govukFrontendRoot, appDir],
+		[govukFrontendRoot, dynamicFormsRoot, appDir],
 		{
 			// output with dangerous characters are escaped automatically
 			autoescape: true,

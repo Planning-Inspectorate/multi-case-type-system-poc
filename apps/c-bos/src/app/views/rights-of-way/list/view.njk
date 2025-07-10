@@ -1,3 +1,29 @@
-{# Copy of items/list/view.njk for rights-of-way #}
-{# ...existing code... #}
+{% extends "views/layouts/main.njk" %}
 
+{% from "govuk/components/table/macro.njk" import govukTable %}
+
+{% block pageTitle %}
+  {{ pageHeading }} - {{ config.headerTitle }}
+{% endblock %}
+
+{% block pageContent %}
+  {% set tableRows = [] %}
+  {% for case in cases %}
+    {% set tableRows = (tableRows.push([
+      { html: '<a href="/rights-of-way/' ~ case.reference ~ '">' ~ case.reference ~ '</a>' },
+      { text: case.receivedOn },
+      { text: case.act },
+      { text: case.description }
+    ]), tableRows) %}
+  {% endfor %}
+
+  {{ govukTable({
+    head: [
+      { text: 'Reference' },
+      { text: 'Received On' },
+      { text: 'Act' },
+      { text: 'Description' }
+    ],
+    rows: tableRows
+  }) }}
+{% endblock %}
