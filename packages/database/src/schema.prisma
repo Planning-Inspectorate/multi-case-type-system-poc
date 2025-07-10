@@ -19,4 +19,86 @@ datasource db {
 // while we don't rely on that for security, it adds an extra layer
 // not everything needs this, but easier to make them all consistent and the increase in size (vs int) is negligible
 
-// TODO: add models here!
+model Case {
+  id        String   @id @default(uuid()) @db.UniqueIdentifier
+  reference String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  receivedOn  DateTime
+  procedureId String?
+  Procedure   Procedure? @relation(fields: [procedureId], references: [id])
+  stageId     String?
+  Stage       Stage?     @relation(fields: [stageId], references: [id])
+  act         String?
+  description String?
+
+  // only one of these will be set, depending on the type of case
+  RightsOfWay   RightsOfWayCase?
+  CommonLand    CommonLandCase?
+  CoastalAccess CoastalAccessCase?
+}
+
+model RightsOfWayCase {
+  id     String @id @default(uuid()) @db.UniqueIdentifier
+  caseId String @unique @db.UniqueIdentifier
+  Case   Case   @relation(fields: [caseId], references: [id])
+}
+
+model CommonLandCase {
+  id     String @id @default(uuid()) @db.UniqueIdentifier
+  caseId String @unique @db.UniqueIdentifier
+  Case   Case   @relation(fields: [caseId], references: [id])
+
+  commonLandNumber      String?
+  /// area in hectares
+  landArea              Decimal?
+  commonRightsExercised Boolean?           @default(false)
+  /// csv of proposed works, e.g. "fencing,building,trenches"
+  proposedWorks         String?
+  worksDurationTypeId   String?
+  WorksDurationType     WorksDurationType? @relation(fields: [worksDurationTypeId], references: [id])
+  worksDuration         Int?
+  worksDurationUnitId   String?
+  WorksDurationUnit     WorksDurationUnit? @relation(fields: [worksDurationUnitId], references: [id])
+}
+
+model CoastalAccessCase {
+  id     String @id @default(uuid()) @db.UniqueIdentifier
+  caseId String @unique @db.UniqueIdentifier
+  Case   Case   @relation(fields: [caseId], references: [id])
+}
+
+// reference data
+
+/// Procedure represents the case procedure, e.g. "hearing", "inquiry"
+model Procedure {
+  /// unique machine-readable name, not generated, e.g. "hearing"
+  id          String  @id
+  displayName String?
+  Case        Case[]
+}
+
+/// Stage represents the case procedure, e.g. "hearing", "inquiry"
+model Stage {
+  /// unique machine-readable name, not generated, e.g. "hearing"
+  id          String  @id
+  displayName String?
+  Case        Case[]
+}
+
+/// WorksDurationType represents the type of works duration, e.g. "temporary", "permanent", "mixed"
+model WorksDurationType {
+  /// unique machine-readable name, not generated, e.g. "temporary"
+  id             String           @id
+  displayName    String
+  CommonLandCase CommonLandCase[]
+}
+
+/// WorksDurationUnit represents the unit of works duration, e.g. "days", "months", "years"
+model WorksDurationUnit {
+  /// unique machine-readable name, not generated, e.g. "months"
+  id             String           @id
+  displayName    String
+  CommonLandCase CommonLandCase[]
+}
