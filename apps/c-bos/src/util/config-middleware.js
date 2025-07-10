@@ -5,8 +5,16 @@
 export function addLocalsConfiguration() {
 	const links = [
 		{
-			text: 'Cases',
-			href: '/items'
+			text: 'Rights of Way',
+			href: '/rights-of-way'
+		},
+		{
+			text: 'Coastal Access',
+			href: '/coastal-access'
+		},
+		{
+			text: 'Common Land',
+			href: '/common-land'
 		},
 		{
 			text: 'Sign out',

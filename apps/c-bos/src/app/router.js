@@ -2,6 +2,9 @@ import { Router as createRouter } from 'express';
 import { createRoutesAndGuards as createAuthRoutesAndGuards } from './auth/router.js';
 import { createMonitoringRoutes } from '@pins/ops-5-poc-lib/controllers/monitoring.js';
 import { createRoutes as createItemRoutes } from './views/items/index.js';
+import { createRoutes as createRightsOfWayRoutes } from './views/rights-of-way/index.js';
+import { createRoutes as createCoastalAccessRoutes } from './views/coastal-access/index.js';
+import { createRoutes as createCommonLandRoutes } from './views/common-land/index.js';
 import { createErrorRoutes } from './views/static/error/index.js';
 import { cacheNoCacheMiddleware } from '@pins/ops-5-poc-lib/middleware/cache.js';
 
@@ -14,6 +17,9 @@ export function buildRouter(service) {
 	const monitoringRoutes = createMonitoringRoutes(service);
 	const { router: authRoutes, guards: authGuards } = createAuthRoutesAndGuards(service);
 	const itemsRoutes = createItemRoutes(service);
+	const rightsOfWayRoutes = createRightsOfWayRoutes(service);
+	const coastalAccessRoutes = createCoastalAccessRoutes(service);
+	const commonLandRoutes = createCommonLandRoutes(service);
 
 	router.use('/', monitoringRoutes);
 
@@ -39,6 +45,9 @@ export function buildRouter(service) {
 
 	router.get('/', (req, res) => res.redirect('/items'));
 	router.use('/items', itemsRoutes);
+	router.use('/rights-of-way', rightsOfWayRoutes);
+	router.use('/coastal-access', coastalAccessRoutes);
+	router.use('/common-land', commonLandRoutes);
 	router.use('/error', createErrorRoutes(service));
 
 	return router;
