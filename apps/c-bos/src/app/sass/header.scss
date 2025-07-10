@@ -1,8 +1,9 @@
+@use 'sass:map' as map;
 @use 'node_modules/govuk-frontend/dist/govuk/settings/_colours-applied.scss' as colors;
 @use 'node_modules/govuk-frontend/dist/govuk/helpers/media-queries' as mixins;
 @use 'node_modules/govuk-frontend/dist/govuk/settings/media-queries' as settings;
-
 @use 'node_modules/govuk-frontend/dist/govuk/objects/_width-container' as width-container;
+@use 'node_modules/govuk-frontend/dist/govuk/index' as govuk;
 
 /// pins colours
 $pins-colours-grey-100: #f3f2f1;
@@ -15,7 +16,7 @@ $pins-colours-teal-100: #10847e;
 }
 
 .pins-header__navigation--align-right {
-	@include mixins.govuk-media-query($from: map-get(settings.$govuk-breakpoints, 'desktop')) {
+	@include mixins.govuk-media-query($from: map.get(settings.$govuk-breakpoints, 'desktop')) {
 		float: right;
 	}
 }
@@ -48,7 +49,7 @@ $pins-colours-teal-100: #10847e;
 	width: 100%;
 	padding: 1rem 0;
 	border-bottom: 0.5rem solid $pins-colours-green-200;
-	margin-bottom: 1rem;
+	margin-bottom: 0;
 
 	.pins-row {
 		width: 100%;
@@ -74,6 +75,8 @@ $pins-colours-teal-100: #10847e;
 			font-size: 1.5rem;
 			text-align: center;
 			margin-top: 10px;
+			display: grid;
+			align-items: center;
 		}
 
 		&--right {
@@ -103,4 +106,20 @@ $pins-colours-teal-100: #10847e;
 	height: inherit;
 	background-position: center center;
 	background-repeat: no-repeat;
+}
+
+.pins-navigation {
+	box-shadow: 0 0 0 100vmax govuk.govuk-colour('light-grey');
+	clip-path: inset(0 -100vmax);
+	border-bottom: none;
+}
+.govuk-service-navigation__link:not(:hover):not(:focus) {
+	color: $pins-colours-teal-100;
+}
+.govuk-service-navigation__item,
+.govuk-service-navigation__service-name {
+	border-color: $pins-colours-teal-100;
+}
+.govuk-footer {
+	border-color: $pins-colours-teal-100;
 }
