@@ -10,7 +10,7 @@
   {% set tableRows = [] %}
   {% for case in cases %}
     {% set tableRows = (tableRows.push([
-      { html: '<a href="/common-land/' + case.reference + '">' + case.reference + '</a>' },
+      { html: '<a href="/common-land/' + case.id + '">' + case.reference + '</a>' },
       { text: case.receivedOn },
       { text: case.act },
       { text: case.description }

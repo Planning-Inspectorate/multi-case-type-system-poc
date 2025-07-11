@@ -27,7 +27,7 @@ export function addLocalsConfiguration() {
 			headerTitle: 'Manage cases',
 			primaryNavigationLinks: links.map((l) => {
 				const link = { current: false, ...l };
-				link.current = link.href === path;
+				link.current = path.startsWith(link.href);
 				return link;
 			})
 		};
