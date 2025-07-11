@@ -51,3 +51,25 @@ export function caseToListViewModel(caseData) {
 		receivedOn: caseData.receivedOn && formatDateForDisplay(caseData.receivedOn)
 	};
 }
+
+/**
+ * Answers/edits are received in 'view-model' form, and are mapped here to the appropriate database input.
+ *
+ * @param {import('./case-view-model.js').CaseViewModel} edits - edited fields only
+ * @returns {import('@pins/ops-5-poc-database/src/client').Prisma.CaseUpdateInput}
+ */
+export function caseEditsToDatabaseUpdates(edits) {
+	/** @type {import('@pins/ops-5-poc-database/src/client').Prisma.CaseUpdateInput} */
+	const caseUpdateInput = {};
+	// map all the regular fields to the update input
+	for (const field of UNMAPPED_VIEW_MODEL_FIELDS) {
+		if (Object.hasOwn(edits, field)) {
+			caseUpdateInput[field] = edits[field];
+		}
+	}
+	// don't support updating these fields
+	delete caseUpdateInput.reference;
+	delete caseUpdateInput.updatedAt;
+
+	return caseUpdateInput;
+}

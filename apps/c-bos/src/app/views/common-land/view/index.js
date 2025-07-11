@@ -1,4 +1,4 @@
-import { buildGetJourneyMiddleware } from './controller.js';
+import { buildGetJourneyMiddleware, buildUpdateCase } from './controller.js';
 import { createCaseViewRoutes } from '#util/case/case-view.js';
 
 /**
@@ -6,5 +6,5 @@ import { createCaseViewRoutes } from '#util/case/case-view.js';
  * @returns {import('express').Router}
  */
 export function createRoutes(service) {
-	return createCaseViewRoutes(service, buildGetJourneyMiddleware);
+	return createCaseViewRoutes(service, buildGetJourneyMiddleware, buildUpdateCase);
 }
