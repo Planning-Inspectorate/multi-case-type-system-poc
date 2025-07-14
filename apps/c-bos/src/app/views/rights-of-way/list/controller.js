@@ -1,4 +1,5 @@
 import { caseToListViewModel } from '#util/case/case-view-model.js';
+import { CASE_NAMES } from '#util/consts.js';
 
 /**
  * @param {import('#service').App2Service} service
@@ -17,7 +18,7 @@ export function buildRightsOfWayList(service) {
 		});
 
 		return res.render('views/rights-of-way/list/view.njk', {
-			pageHeading: 'Rights of Way Cases',
+			pageHeading: CASE_NAMES.RIGHTS_OF_WAY + ' Cases',
 			cases: cases.map(caseToListViewModel)
 		});
 	};

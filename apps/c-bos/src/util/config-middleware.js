@@ -1,3 +1,5 @@
+import { CASE_BASE_ROUTE, CASE_NAMES } from '#util/consts.js';
+
 /**
  * Add configuration values to locals.
  * @returns {import('express').Handler}
@@ -5,16 +7,20 @@
 export function addLocalsConfiguration() {
 	const links = [
 		{
-			text: 'Rights of Way',
-			href: '/rights-of-way'
+			text: 'Cases',
+			href: '/'
 		},
 		{
-			text: 'Coastal Access',
-			href: '/coastal-access'
+			text: CASE_NAMES.RIGHTS_OF_WAY,
+			href: CASE_BASE_ROUTE.RIGHTS_OF_WAY
 		},
 		{
-			text: 'Common Land',
-			href: '/common-land'
+			text: CASE_NAMES.COASTAL_ACCESS,
+			href: CASE_BASE_ROUTE.COASTAL_ACCESS
+		},
+		{
+			text: CASE_NAMES.COMMON_LAND,
+			href: CASE_BASE_ROUTE.COMMON_LAND
 		},
 		{
 			text: 'Sign out',

@@ -1,4 +1,5 @@
 import { caseToListViewModel } from '#util/case/case-view-model.js';
+import { CASE_NAMES } from '#util/consts.js';
 
 /**
  * @param {import('#service').App2Service} service
@@ -17,7 +18,7 @@ export function buildCommonLandList(service) {
 		});
 
 		return res.render('views/common-land/list/view.njk', {
-			pageHeading: 'Common Land Cases',
+			pageHeading: CASE_NAMES.COMMON_LAND + ' Cases',
 			cases: cases.map(caseToListViewModel)
 		});
 	};

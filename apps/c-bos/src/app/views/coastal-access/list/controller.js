@@ -1,4 +1,5 @@
 import { caseToListViewModel } from '#util/case/case-view-model.js';
+import { CASE_NAMES } from '#util/consts.js';
 
 /**
  * @param {import('#service').App2Service} service
@@ -17,7 +18,7 @@ export function buildCoastalAccessList(service) {
 		});
 
 		return res.render('views/coastal-access/list/view.njk', {
-			pageHeading: 'Coastal Access Cases',
+			pageHeading: CASE_NAMES.COASTAL_ACCESS + ' Cases',
 			cases: cases.map(caseToListViewModel)
 		});
 	};

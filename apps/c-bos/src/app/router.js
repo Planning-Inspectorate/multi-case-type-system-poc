@@ -6,6 +6,9 @@ import { createRoutes as createCoastalAccessRoutes } from './views/coastal-acces
 import { createRoutes as createCommonLandRoutes } from './views/common-land/index.js';
 import { createErrorRoutes } from './views/static/error/index.js';
 import { cacheNoCacheMiddleware } from '@pins/ops-5-poc-lib/middleware/cache.js';
+import { asyncHandler } from '@pins/ops-5-poc-lib/util/async-handler.js';
+import { buildCasesList } from './views/cases/controller.js';
+import { CASE_BASE_ROUTE } from '#util/consts.js';
 
 /**
  * @param {import('#service').App2Service} service
@@ -41,10 +44,10 @@ export function buildRouter(service) {
 		service.logger.warn('auth disabled; auth routes and guards skipped');
 	}
 
-	router.get('/', (req, res) => res.redirect('/items'));
-	router.use('/rights-of-way', rightsOfWayRoutes);
-	router.use('/coastal-access', coastalAccessRoutes);
-	router.use('/common-land', commonLandRoutes);
+	router.get('/', asyncHandler(buildCasesList(service)));
+	router.use(CASE_BASE_ROUTE.RIGHTS_OF_WAY, rightsOfWayRoutes);
+	router.use(CASE_BASE_ROUTE.COASTAL_ACCESS, coastalAccessRoutes);
+	router.use(CASE_BASE_ROUTE.COMMON_LAND, commonLandRoutes);
 	router.use('/error', createErrorRoutes(service));
 
 	return router;
