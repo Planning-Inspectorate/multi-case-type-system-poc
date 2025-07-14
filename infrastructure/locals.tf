@@ -1,6 +1,6 @@
 locals {
   org                = "pins"
-  service_name       = "service-name"
+  service_name       = "ops-5-poc"
   primary_location   = "uk-south"
   secondary_location = "uk-west"
 

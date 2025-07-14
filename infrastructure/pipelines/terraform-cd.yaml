@@ -31,9 +31,9 @@ extends:
       - name: Prod
         dependsOn:
           - Training
-    serviceConnectionPrefix: Azure DevOps Pipelines - <service-name> - Infrastructure
-    storageAccountName: pinssttfstateuks<service-name>
+    serviceConnectionPrefix: Azure DevOps Pipelines - <ops-5-poc> - Infrastructure
+    storageAccountName: pinssttfstateuks<ops-5-poc>
     resourceGroupName: pins-rg-shared-terraform-uks
-    containerPrefix: terraform-state-<service-name>-
+    containerPrefix: terraform-state-<ops-5-poc>-
     workingDirectory: $(Build.Repository.LocalPath)/infrastructure
     environmentVarFilePath: $(Build.Repository.LocalPath)/infrastructure/environments

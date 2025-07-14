@@ -1,8 +1,8 @@
 import { Router as createRouter } from 'express';
-import { createMonitoringRoutes } from '@pins/service-name-lib/controllers/monitoring.js';
+import { createMonitoringRoutes } from '@pins/ops-5-poc-lib/controllers/monitoring.js';
 import { createRoutes as appRoutes } from './views/home/index.js';
 import { createErrorRoutes } from './views/static/error/index.js';
-import { cacheNoCacheMiddleware } from '@pins/service-name-lib/middleware/cache.js';
+import { cacheNoCacheMiddleware } from '@pins/ops-5-poc-lib/middleware/cache.js';
 
 /**
  * @param {import('#service').App1Service} service

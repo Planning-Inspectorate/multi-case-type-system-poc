@@ -11,14 +11,14 @@ COPY package.json .
 COPY package-lock.json .
 
 COPY packages ./packages
-COPY apps/app-2 ./apps/app-2
+COPY apps/c-bos ./apps/c-bos
 
-RUN npm ci --loglevel notice --workspace=service-name-app-2 --ignore-scripts
+RUN npm ci --loglevel notice --workspace=ops-5-poc-c-bos --ignore-scripts
 
 ENV NODE_ENV=production
 ENV GIT_SHA=$GIT_SHA
 
-RUN npm run build --workspace=service-name-app-2
+RUN npm run build --workspace=ops-5-poc-c-bos
 RUN npm run db-generate
 
 # --------------------------------
@@ -28,7 +28,7 @@ FROM base
 
 ARG GIT_SHA
 
-WORKDIR /usr/src/app/apps/app-2
+WORKDIR /usr/src/app/apps/c-bos
 
 ENV NODE_ENV=production
 ENV GIT_SHA=$GIT_SHA

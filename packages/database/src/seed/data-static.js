@@ -1,5 +1,5 @@
 /**
- * @param {import('@pins/service-name-database/src/client').PrismaClient} dbClient
+ * @param {import('@pins/ops-5-poc-database/src/client').PrismaClient} dbClient
  */
 export async function seedStaticData(dbClient) {
 	// TODO: add static seed data

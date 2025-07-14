@@ -1,0 +1,24 @@
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{% macro header(serviceName, primaryNavigationLinks) %}
+    <header class="govuk-header" id="pins-header" role="banner" data-module="govuk-header">
+        <div class="pins-width-container">
+            <div class="pins-row">
+                <div class="pins-column--left">
+                    <div class="pins-header__logo">
+                        <i class="pins-header__logo-crown"> </i>
+                    </div>
+                    <span>Planning Inspectorate</span>
+                </div>
+                <div class="pins-column--central">
+                    <p class="pins-header-book-a-desk govuk-!-margin-top-1">
+                        {{ serviceName }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+    {{ govukServiceNavigation({
+        navigation: primaryNavigationLinks
+    }) }}
+{% endmacro %}
