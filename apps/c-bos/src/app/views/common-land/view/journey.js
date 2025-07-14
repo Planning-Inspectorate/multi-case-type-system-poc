@@ -34,7 +34,6 @@ export function createJourney(questions, response, req) {
 				.addQuestion(questions.proposedWorks)
 				.addQuestion(questions.worksDurationType)
 				.addQuestion(questions.worksDuration)
-				.addQuestion(questions.worksDurationUnit)
 		],
 		taskListUrl: '',
 		journeyTemplate: 'views/layouts/forms-question.njk',

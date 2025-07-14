@@ -60,20 +60,23 @@ const questionProps = {
 		options: referenceDataToRadioOptions(WORKS_DURATION_TYPE)
 	},
 	worksDuration: {
-		type: COMPONENT_TYPES.NUMBER,
+		type: COMPONENT_TYPES.UNIT_OPTION,
 		title: 'Works Duration',
 		question: 'What is the duration of the works?',
-		fieldName: 'worksDuration',
-		url: 'works-duration',
-		validators: [new NumericValidator({ min: 0 })]
-	},
-	worksDurationUnit: {
-		type: COMPONENT_TYPES.RADIO,
-		title: 'Works Duration Unit',
-		question: 'What is the unit for works duration?',
 		fieldName: 'worksDurationUnitId',
-		url: 'works-duration-unit',
-		validators: [new RequiredValidator()],
-		options: referenceDataToRadioOptions(WORKS_DURATION_UNIT)
+		conditionalFieldName: 'worksDuration',
+		url: 'works-duration',
+		validators: [],
+		options: WORKS_DURATION_UNIT.map(({ id, displayName }) => {
+			return {
+				text: displayName,
+				value: id,
+				conditional: {
+					label: 'Duration',
+					fieldName: 'worksDuration_' + id,
+					suffix: displayName
+				}
+			};
+		})
 	}
 };
