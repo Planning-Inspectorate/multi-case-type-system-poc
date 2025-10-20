@@ -1,18 +1,11 @@
-# Template Service
+PoC for a multi-case-type system, utilising dynamic forms. To get started:
 
-A template repository for creating new services. This repository includes a basic structure and configuration files covering the common aspects of a service. This includes setup such as:
-
-- ESlint
-- Commitlint
-- Prettier
-- Husky
-- Docker
-- Prisma
-
-Generally this repo can be copied/cloned for a new project, and a few find+replace runs will get things started:
-
-* Replace 'ops-5-poc' with the new service name in the codebase.
-* Replace `app-1` with the app name, e.g. `api`
-* Replace `c-bos` with the app name, e.g. `web`
-
-App 1 is given in the PINS/Public style, App 2 is given in the back office/internal style, with Entra Auth.
+* install latest LTS Node
+* install Docker
+* `npm i`
+* `docker compose up` (to start a database)
+* copy `packages/database/.env.example` to `.env`
+* copy `apps/c-bos/.env.example` to `.env`
+* Get the `AUTH_*` env vars from a dev and add to the c-bos .env
+* run `npm run db-migrate-dev` to setup the database
+* run `apps/c-bos>npm run dev` to start the app
